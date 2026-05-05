@@ -4,108 +4,468 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Profile - Astro Editor">
   <div class="container profile-container">
-    <div id="login-required" style="display: none;">
+    <div id="login-required" style="display: none;" class="login-card">
+      <div class="login-card-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 12.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
+        </svg>
+      </div>
       <h2>Login Required</h2>
-      <p>Please <a href="/login">log in</a> to view this page.</p>
+      <p>Please <a href="/login" class="login-link">log in</a> to view your profile</p>
     </div>
     
-    <div id="profile-content" style="display: none;">
-      <h1>Profile Page</h1>
-      <p>Your account information is displayed below.</p>
+    <!-- User Profile -->
+    <div id="profile-content-user" style="display: none;">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <span id="profile-initial">?</span>
+        </div>
+        <div class="profile-header-info">
+          <h1 id="profile-name">Loading...</h1>
+          <p id="profile-email" class="profile-email">Loading...</p>
+        </div>
+      </div>
       
-      <div class="profile-section mt-4">
-        <h2>Your Progress</h2>
-        <div class="progress-container">
-          <div class="progress-bar-container">
-            <div class="progress-info">
-              <span>Solved: <span id="solved-count">0</span> / <span id="total-questions">0</span></span>
-              <span id="progress-percentage">0%</span>
+      <div class="profile-grid">
+        <div class="profile-section stats-card">
+          <h2>Your Progress</h2>
+          <div class="progress-container">
+            <div class="progress-stats">
+              <div class="stat-item">
+                <span class="stat-label">Solved</span>
+                <span class="stat-value"><span id="solved-count">0</span> / <span id="total-questions">0</span></span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Completion</span>
+                <span class="stat-value" id="progress-percentage">0%</span>
+              </div>
             </div>
-            <div class="progress-outer">
-              <div class="progress-inner" id="progress-bar" style="width: 0%"></div>
+            <div class="progress-bar-container">
+              <div class="progress-outer">
+                <div class="progress-inner" id="progress-bar" style="width: 0%">
+                  <div class="progress-glow"></div>
+                </div>
+              </div>
             </div>
           </div>
-          
-          <div class="recent-solved">
-            <h3>Recently Solved Questions</h3>
-            <div id="recent-solved-list" class="solved-list">
-              <p class="loading-text">Loading your progress...</p>
+        </div>
+
+        <div class="profile-section account-card">
+          <h2>Account Details</h2>
+          <div class="profile-info">
+            <div class="profile-field">
+              <span class="field-icon">📅</span>
+              <div>
+                <label>Member Since</label>
+                <p id="profile-created">Loading...</p>
+              </div>
+            </div>
+            <div class="profile-field">
+              <span class="field-icon">🏆</span>
+              <div>
+                <label>Achievement Level</label>
+                <p id="achievement-level">Beginner</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      
-      <div class="profile-section">
+
+      <div class="profile-section solved-card">
+        <div class="section-header">
+          <h2>Recently Solved</h2>
+          <div class="badge" id="solved-badge">0 solved</div>
+        </div>
+        <div id="recent-solved-list" class="solved-list">
+          <p class="loading-text">Loading your progress...</p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <button class="btn-edit">Edit Profile</button>
+        <button class="btn-logout" id="profile-logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Profile (similar improvements) -->
+    <div id="profile-content-admin" style="display: none;">
+      <h1>Admin Profile</h1>
+      <p>Welcome, admin! Here are your account details and options.</p>
+      <div class="profile-section mt-4">
         <h2>Account Details</h2>
         <div class="profile-info">
           <div class="profile-field">
             <label>Name</label>
-            <p id="profile-name">Loading...</p>
+            <p id="admin-profile-name">Loading...</p>
           </div>
           <div class="profile-field">
             <label>Email</label>
-            <p id="profile-email">Loading...</p>
+            <p id="admin-profile-email">Loading...</p>
           </div>
           <div class="profile-field">
-            <label>Member Since</label>
-            <p id="profile-created">Loading...</p>
+            <label>Joined</label>
+            <p id="admin-profile-created">Loading...</p>
           </div>
         </div>
-        
+      </div>
+      <div class="profile-section">
+        <h2>Admin Options</h2>
         <div class="buttons-container">
-          <button class="btn-logout" id="profile-logout">Logout</button>
+          <a href="/admin-history" class="btn-edit">History</a>
+          <a href="/admin-settings" class="btn-edit">Settings</a>
+          <button class="btn-logout" id="admin-profile-logout">Logout</button>
         </div>
       </div>
-      
     </div>
   </div>
 </Layout>
+
+<style>
+/* Base Styles */
+.profile-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Login Card */
+.login-card {
+  background: var(--secondary-bg);
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  border: 1px solid var(--border-color);
+}
+
+.login-card-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  color: var(--accent-color);
+  opacity: 0.9;
+}
+
+.login-link {
+  color: var(--accent-color);
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(var(--accent-rgb), 0.1);
+  transition: all 0.2s ease;
+}
+
+.login-link:hover {
+  background: rgba(var(--accent-rgb), 0.15);
+}
+
+/* Profile Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(var(--accent-rgb), 0.25);
+}
+
+.profile-header-info h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.profile-email {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Grid Layout */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Cards */
+.profile-section {
+  background: var(--secondary-bg);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+}
+
+/* Progress Bar */
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-item {
+  background: rgba(var(--accent-rgb), 0.1);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.progress-outer {
+  background: rgba(var(--accent-rgb), 0.1);
+  border-radius: 20px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.progress-inner {
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+  height: 100%;
+  border-radius: 20px;
+  position: relative;
+  transition: width 0.5s ease;
+}
+
+.progress-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: glow 2s linear infinite;
+}
+
+/* Solved Questions */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-color);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.solved-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.solved-item {
+  background: rgba(var(--accent-rgb), 0.05);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.solved-item:hover {
+  transform: translateX(4px);
+}
+
+/* Buttons */
+.profile-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-edit, .btn-logout {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+}
+
+.btn-edit:hover, .btn-logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+@keyframes glow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .profile-actions {
+    flex-direction: column;
+  }
+  
+  .btn-edit, .btn-logout {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
 
 <script>
   function checkAuth() {
     const token = localStorage.getItem('token');
     const userStr = localStorage.getItem('user');
-    
     const loginRequired = document.getElementById('login-required');
-    const profileContent = document.getElementById('profile-content');
-    
+    const userContent = document.getElementById('profile-content-user');
+    const adminContent = document.getElementById('profile-content-admin');
+
+    if (!loginRequired || !userContent || !adminContent) return;
+
     if (!token || !userStr) {
-      // Not logged in
       loginRequired.style.display = 'block';
-      profileContent.style.display = 'none';
+      userContent.style.display = 'none';
+      adminContent.style.display = 'none';
       return;
     }
-    
     try {
-      // User is logged in, display profile
       const user = JSON.parse(userStr);
-      document.getElementById('profile-name').textContent = user.name || 'Not provided';
-      document.getElementById('profile-email').textContent = user.email || 'Not provided';
-      
-      if (user.createdAt) {
-        const date = new Date(user.createdAt);
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('profile-created').textContent = date.toLocaleDateString(undefined, options);
+
+      if (user.role === 'user') {
+        // Show user profile
+        loginRequired.style.display = 'none';
+        userContent.style.display = 'block';
+        adminContent.style.display = 'none';
+
+        // Fill user info
+        const nameEl = document.getElementById('profile-name');
+        const emailEl = document.getElementById('profile-email');
+        const createdEl = document.getElementById('profile-created');
+        if (nameEl) nameEl.textContent = user.name || 'Not provided';
+        if (emailEl) emailEl.textContent = user.email || 'Not provided';
+        if (createdEl) {
+          if (user.createdAt) {
+            const date = new Date(user.createdAt);
+            const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            createdEl.textContent = date.toLocaleDateString('en-US', options);
+          } else {
+            createdEl.textContent = 'Not available';
+          }
+        }
+      } else if (user.role === 'admin') {
+        // Show admin profile
+        loginRequired.style.display = 'none';
+        userContent.style.display = 'none';
+        adminContent.style.display = 'block';
+
+        // Fill admin info
+        const nameEl = document.getElementById('admin-profile-name');
+        const emailEl = document.getElementById('admin-profile-email');
+        const createdEl = document.getElementById('admin-profile-created');
+        if (nameEl) nameEl.textContent = user.name || 'Not provided';
+        if (emailEl) emailEl.textContent = user.email || 'Not provided';
+        if (createdEl) {
+          if (user.createdAt) {
+            const date = new Date(user.createdAt);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            createdEl.textContent = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+          } else {
+            createdEl.textContent = 'Not available';
+          }
+        }
       } else {
-        document.getElementById('profile-created').textContent = 'Not available';
+        // Unknown role
+        loginRequired.style.display = 'block';
+        userContent.style.display = 'none';
+        adminContent.style.display = 'none';
       }
-      
-      loginRequired.style.display = 'none';
-      profileContent.style.display = 'block';
-      
     } catch (error) {
-      console.error('Error parsing user data:', error);
       loginRequired.style.display = 'block';
-      profileContent.style.display = 'none';
+      userContent.style.display = 'none';
+      adminContent.style.display = 'none';
     }
   }
-  
-  document.getElementById('profile-logout').addEventListener('click', () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = '/';
+
+  // Logout for user and admin
+  document.addEventListener('DOMContentLoaded', () => {
+    checkAuth();
+    const logoutBtn = document.getElementById('profile-logout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/';
+      });
+    }
+    const adminLogoutBtn = document.getElementById('admin-profile-logout');
+    if (adminLogoutBtn) {
+      adminLogoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/';
+      });
+    }
   });
-  
+
   // Fetch and display progress
   async function loadUserProgress() {
     try {
@@ -116,37 +476,41 @@ import Layout from '../layouts/Layout.astro';
       const questionsResponse = await fetch('/src/Questions/question.json');
       const questions = await questionsResponse.json();
       const totalQuestions = questions.length;
-      document.getElementById('total-questions').textContent = totalQuestions;
-      
+      const totalQuestionsEl = document.getElementById('total-questions');
+      if (totalQuestionsEl) totalQuestionsEl.textContent = totalQuestions;
+
       // Get user progress from API
       const progressResponse = await fetch(`/api/progress?token=${token}`);
       const progressData = await progressResponse.json();
       
+      const recentSolvedList = document.getElementById('recent-solved-list');
+      if (!recentSolvedList) return;
+
       if (!progressData.progress) {
-        document.getElementById('recent-solved-list').innerHTML = '<p>You have not solved any questions yet.</p>';
+        recentSolvedList.innerHTML = '<p>You have not solved any questions yet.</p>';
         return;
       }
       
       const solvedQuestions = progressData.progress;
       
       // Update solved count and percentage
-      const solvedCount = solvedQuestions.length;
-      document.getElementById('solved-count').textContent = solvedCount;
+      const solvedCountEl = document.getElementById('solved-count');
+      if (solvedCountEl) solvedCountEl.textContent = solvedQuestions.length;
       
-      const percentage = Math.round((solvedCount / totalQuestions) * 100);
-      document.getElementById('progress-percentage').textContent = `${percentage}%`;
-      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      const percentage = Math.round((solvedQuestions.length / totalQuestions) * 100);
+      const progressPercentageEl = document.getElementById('progress-percentage');
+      if (progressPercentageEl) progressPercentageEl.textContent = `${percentage}%`;
+      const progressBarEl = document.getElementById('progress-bar');
+      if (progressBarEl) progressBarEl.style.width = `${percentage}%`;
       
       // Display recently solved questions
-      const recentSolvedList = document.getElementById('recent-solved-list');
-      
       if (solvedQuestions.length === 0) {
         recentSolvedList.innerHTML = '<p>You have not solved any questions yet.</p>';
         return;
       }
       
-      const solvedHTML = solvedQuestions.slice(0, 5).map(item => {
-        const question = questions.find(q => q.id === item.questionId);
+      const solvedHTML = solvedQuestions.slice(0, 5).map((item: any) => {
+        const question = questions.find((q: any) => q.id === item.questionId);
         if (!question) return '';
         
         const solvedDate = new Date(item.solvedAt).toLocaleDateString();
@@ -168,223 +532,25 @@ import Layout from '../layouts/Layout.astro';
       
     } catch (error) {
       console.error('Error loading progress:', error);
-      document.getElementById('recent-solved-list').innerHTML = '<p>Failed to load progress data.</p>';
+      const recentSolvedList = document.getElementById('recent-solved-list');
+      if (recentSolvedList) {
+        recentSolvedList.innerHTML = '<p>Failed to load progress data.</p>';
+      }
     }
   }
   
   loadUserProgress();
-  document.addEventListener('DOMContentLoaded', checkAuth);
-  checkAuth(); // Also check immediately
+
+  // Update the profile initial when loading user data
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const initialEl = document.getElementById('profile-initial');
+  if (initialEl && user.name) {
+    initialEl.textContent = user.name[0].toUpperCase();
+  }
+
+  // Update solved badge when loading progress
+  const solvedBadge = document.getElementById('solved-badge');
+  if (solvedBadge) {
+    solvedBadge.textContent = `${solvedQuestions.length} solved`;
+  }
 </script>
-
-<style>
-.profile-container {
-  max-width: 900px;
-  margin: 3rem auto;
-  padding: 0 1.5rem;
-  min-height: calc(100vh - 6rem);
-}
-
-h1 {
-  color: var(--text-color);
-  font-size: 2.25rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-}
-
-p {
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-}
-
-.profile-section {
-  background-color: var(--secondary-bg);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 6px 12px var(--shadow-color);
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
-  margin-bottom: 2rem;
-}
-
-h2 {
-  margin-bottom: 1.25rem;
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: var(--accent-color);
-  line-height: 1.3;
-}
-
-.profile-info {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.profile-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.profile-field label {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-.profile-field p {
-  font-size: 1.15rem;
-  margin: 0;
-  color: var(--text-color);
-  font-weight: 400;
-}
-
-.buttons-container {
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-}
-
-.btn-edit, .btn-logout {
-  padding: 12px 24px;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-}
-
-.btn-edit {
-  background-color: var(--accent-color);
-  color: white;
-  border: none;
-}
-
-.btn-edit:hover {
-  background-color: var(--accent-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.btn-logout {
-  background-color: transparent;
-  border: 2px solid #e74c3c;
-  color: #e74c3c;
-}
-
-.btn-logout:hover {
-  background-color: #e74c3c;
-  color: white;
-  transform: translateY(-3px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-#login-required {
-  text-align: center;
-  padding: 4rem 2rem;
-  background-color: var(--secondary-bg);
-  border-radius: 12px;
-  box-shadow: 0 6px 12px var(--shadow-color);
-  margin: 3rem auto;
-  max-width: 500px;
-}
-
-#login-required h2 {
-  font-size: 1.75rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-color);
-}
-
-#login-required p {
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
-}
-
-#login-required a {
-  color: var(--accent-color);
-  font-weight: 600;
-  text-decoration: none;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
-}
-
-#login-required a:hover {
-  background-color: rgba(var(--accent-color), 0.1);
-  text-decoration: none;
-}
-
-.progress-container {
-  display: grid;
-  gap: 2rem;
-}
-
-.progress-bar-container {
-  background-color: var(--secondary-bg);
-  padding: 1.5rem;
-  border-radius: 8px;
-}
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-color);
-}
-
-.progress-outer {
-  background-color: #e0e0e0;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 12px;
-}
-
-.progress-inner {
-  background-color: var(--accent-color);
-  height: 100%;
-  transition: width 0.5s ease;
-}
-
-.recent-solved h3 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: var(--text-color);
-}
-
-.solved-list {
-  display: grid;
-  gap: 1rem;
-}
-
-.solved-item {
-  background-color: var(--secondary-bg);
-  padding: 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.05));
-}
-
-.solved-info h4 {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  color: var(--text-color);
-}
-
-.solved-meta {
-  display: flex;
-  gap: 1rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-</style>
